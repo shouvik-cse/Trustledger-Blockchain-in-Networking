@@ -1,0 +1,46 @@
+[
+ {
+  "scenario": "greyhole",
+  "seed": 0,
+  "wall_s": 6.254235008000023,
+  "blocks": 42,
+  "ledger_MB": 3.366492,
+  "accepted_tx": 4021,
+  "rejected_tx": 1200,
+  "identical_to_fastpath": true,
+  "pdr_last10": 1.0
+ },
+ {
+  "scenario": "greyhole",
+  "seed": 1,
+  "wall_s": 6.1331212689999575,
+  "blocks": 42,
+  "ledger_MB": 3.385044,
+  "accepted_tx": 3950,
+  "rejected_tx": 1200,
+  "identical_to_fastpath": true,
+  "pdr_last10": 0.9947499999999998
+ },
+ {
+  "scenario": "sybil",
+  "seed": 0,
+  "wall_s": 6.636356169999999,
+  "blocks": 42,
+  "ledger_MB": 3.342056,
+  "accepted_tx": 3941,
+  "rejected_tx": 2840,
+  "identical_to_fastpath": true,
+  "pdr_last10": 0.9977499999999999
+ },
+ {
+  "scenario": "sybil",
+  "seed": 1,
+  "wall_s": 7.058007830999941,
+  "blocks": 42,
+  "ledger_MB": 3.364571,
+  "accepted_tx": 3914,
+  "rejected_tx": 2840,
+  "identical_to_fastpath": true,
+  "pdr_last10": 0.99225
+ }
+]

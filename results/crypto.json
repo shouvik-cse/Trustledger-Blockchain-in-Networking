@@ -1,0 +1,71 @@
+{
+ "sign_ms": 0.02783432449996326,
+ "verify_ms": 0.07848567550001917,
+ "blocks": [
+  {
+   "ntx": 1,
+   "build_ms": 0.16986000002816581,
+   "validate_ms": 0.7878249999748732,
+   "block_bytes": 1175,
+   "tx_bytes": 1175.0,
+   "merkle_proof_bytes": 0
+  },
+  {
+   "ntx": 10,
+   "build_ms": 0.26958399996601656,
+   "validate_ms": 3.303407999965202,
+   "block_bytes": 4720,
+   "tx_bytes": 472.0,
+   "merkle_proof_bytes": 132
+  },
+  {
+   "ntx": 50,
+   "build_ms": 0.5798610000056215,
+   "validate_ms": 11.844722999967416,
+   "block_bytes": 20638,
+   "tx_bytes": 412.76,
+   "merkle_proof_bytes": 198
+  },
+  {
+   "ntx": 100,
+   "build_ms": 2.293301000008796,
+   "validate_ms": 30.60841599995001,
+   "block_bytes": 40510,
+   "tx_bytes": 405.1,
+   "merkle_proof_bytes": 231
+  },
+  {
+   "ntx": 250,
+   "build_ms": 2.1301369999946473,
+   "validate_ms": 51.51351300003171,
+   "block_bytes": 100287,
+   "tx_bytes": 401.148,
+   "merkle_proof_bytes": 264
+  },
+  {
+   "ntx": 500,
+   "build_ms": 3.2292490000145335,
+   "validate_ms": 103.62021000003097,
+   "block_bytes": 199910,
+   "tx_bytes": 399.82,
+   "merkle_proof_bytes": 297
+  },
+  {
+   "ntx": 1000,
+   "build_ms": 9.175063000043338,
+   "validate_ms": 237.36137499997767,
+   "block_bytes": 399241,
+   "tx_bytes": 399.241,
+   "merkle_proof_bytes": 330
+  }
+ ],
+ "auth_local_ms": 0.08007938950004245,
+ "pow_hashrate_hs": 1934247.5106115069,
+ "pow16_mine_ms": [
+  35.74634200003857,
+  42.95390300001145,
+  14.564747999997962,
+  1.0255689999212336,
+  5.774474000077134
+ ]
+}
