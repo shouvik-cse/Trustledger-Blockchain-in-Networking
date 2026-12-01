@@ -1,5 +1,7 @@
 """Generate LaTeX tables (paper/tables.tex) directly from results/*.json."""
 import json
+import os
+
 import numpy as np
 
 R = "results"
@@ -52,6 +54,7 @@ for r in cs["byz"]:
     lat = f"{r['lat_mean']:.1f}" if r["lat_mean"] else "--"
     lines.append(f"{r['case']} & {r['commit_rate']*100:.0f}\\% & {lat} & {r['view_changes']:.0f}\\\\")
 lines.append(r"\bottomrule\end{tabular}\end{table}")
+os.makedirs("paper", exist_ok=True)
 open("paper/tables.tex", "w").write("\n".join(lines) + "\n")
 
 # key numbers for the text
