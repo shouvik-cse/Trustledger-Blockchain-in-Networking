@@ -14,27 +14,38 @@ jobs:
       matrix:
         python-version: ["3.11", "3.12", "3.13"]
     env:
-      PYTHONPATH: ${{ github.workspace }}
       MPLBACKEND: Agg
     steps:
       - uses: actions/checkout@v5
+
+      - name: Locate project folder
+        run: |
+          echo "Repository files:"; git ls-files | head -60
+          REQ=$(git ls-files | grep -E '(^|/)requirements\.txt$' | awk '{ print length, $0 }' | sort -n | head -1 | cut -d' ' -f2-)
+          if [ -z "$REQ" ]; then echo "::error::requirements.txt not found in the repository"; exit 1; fi
+          ROOT=$(dirname "$REQ")
+          echo "Project folder: $ROOT"
+          echo "PROJECT_ROOT=$GITHUB_WORKSPACE/$ROOT" >> "$GITHUB_ENV"
+          echo "PYTHONPATH=$GITHUB_WORKSPACE/$ROOT" >> "$GITHUB_ENV"
 
       - name: Set up Python ${{ matrix.python-version }}
         uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python-version }}
-          cache: pip
 
       - name: Install dependencies
+        working-directory: ${{ env.PROJECT_ROOT }}
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
       - name: Run unit tests
-        run: pytest -q tests
+        working-directory: ${{ env.PROJECT_ROOT }}
+        run: pytest -v tests
 
       - name: Check that tables and figures regenerate from saved results
+        working-directory: ${{ env.PROJECT_ROOT }}
         run: |
           python experiments/make_tables.py > /dev/null
           python experiments/make_figures.py
-          git diff --exit-code paper/tables.tex
+          git diff --exit-code -- paper/tables.tex
