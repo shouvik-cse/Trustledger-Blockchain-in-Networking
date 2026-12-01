@@ -48,4 +48,8 @@ jobs:
         run: |
           python experiments/make_tables.py > /dev/null
           python experiments/make_figures.py
-          git diff --exit-code -- paper/tables.tex
+          if git ls-files --error-unmatch paper/tables.tex > /dev/null 2>&1; then
+            git diff --exit-code -- paper/tables.tex
+          else
+            echo "paper/ is not in the repository; skipping the table comparison."
+          fi
